@@ -17,7 +17,7 @@ spec:
     - name: BONFIRE_IMAGE
       type: string
       description: The container Bonfire image to use for the tekton tasks
-      default: quay.io/redhat-services-prod/hcm-eng-prod-tenant/cicd-tools:4a25c43
+      default: quay.io/redhat-services-prod/hcm-eng-prod-tenant/cicd-tools:598ccaf9b960d4237bc4a5305ef139da05a8b622
     - name: SNAPSHOT
       type: string
       description: |
@@ -108,6 +108,10 @@ spec:
     - name: IQE_SELENIUM
       type: string
       description: "true -- whether to run IQE pod with a selenium container, default is false"
+      default: "false"
+    - name: IQE_PLAYWRIGHT
+      type: string
+      description: "true -- whether to run IQE pod with a playwright container, default is false"
       default: "false"
     - name: IQE_PARALLEL_ENABLED
       type: string
@@ -274,6 +278,8 @@ spec:
           value: "$(params.IQE_ENV_VARS)"
         - name: IQE_SELENIUM
           value: "$(params.IQE_SELENIUM)"
+        - name: IQE_PLAYWRIGHT
+          value: "$(params.IQE_PLAYWRIGHT)"
         - name: IQE_PARALLEL_ENABLED
           value: "$(params.IQE_PARALLEL_ENABLED)"
         - name: IQE_PARALLEL_WORKER_COUNT
